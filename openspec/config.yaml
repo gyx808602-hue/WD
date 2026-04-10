@@ -1,0 +1,87 @@
+schema: spec-driven
+
+context: |
+  产品定位：
+  - 这是一个面向女性的 AI 数字衣柜 MVP。
+  - MVP 主流程是：登录 -> 创建人物 -> 上传衣服 -> 生成穿搭 -> 保存 / 导出结果。
+
+  产品模块：
+  - 账号与用户
+  - AI 人物
+  - 衣柜
+  - 穿搭
+  - Look 库
+  - 异步任务
+
+  前端技术栈：
+  - React Native
+  - Expo
+  - TypeScript
+  - Expo Router
+  - Zustand
+  - TanStack Query
+  - NativeWind
+
+  后端技术栈：
+  - NestJS
+  - Prisma
+  - PostgreSQL
+  - Redis
+  - BullMQ
+  - 对象存储
+
+  后端模块：
+  - auth
+  - users
+  - avatars
+  - clothes
+  - looks
+  - jobs
+  - storage
+  - ai
+
+  API 基线：
+  - POST /api/auth/login
+  - POST /api/avatars
+  - GET /api/avatars/current
+  - POST /api/avatars/:id/regenerate
+  - POST /api/clothes
+  - GET /api/clothes
+  - PATCH /api/clothes/:id
+  - DELETE /api/clothes/:id
+  - POST /api/looks/render
+  - POST /api/looks
+  - GET /api/looks
+  - GET /api/looks/:id
+  - DELETE /api/looks/:id
+  - GET /api/jobs/:id
+
+  交付顺序：
+  - 第一阶段必须是框架搭建。
+  - 第二阶段是账号与用户基础能力。
+  - 第三阶段是 AI 人物与衣柜能力。
+  - 第四阶段是穿搭渲染与 Look 管理。
+  - 第五阶段是任务、存储和 AI 加固。
+
+rules:
+  proposal:
+    - 以产品模块作为主要能力拆分依据。
+    - 除框架搭建外，单个 change 只覆盖一个功能模块。
+    - 每个 capability 必须使用 kebab-case。
+    - 首个 change 必须描述框架或平台搭建。
+    - 必须明确说明产品模块、前端模块和后端模块之间的对应关系。
+  design:
+    - 解释每个架构决策的原因，不只写结论。
+    - 需要包含仓库结构、前端结构、后端结构和异步任务边界。
+    - 必须说明哪些逻辑属于前端，哪些逻辑属于后端。
+    - 必须包含分阶段交付方案，且第一阶段是框架搭建。
+  specs:
+    - 每个 capability spec 必须包含产品行为、前端职责和后端职责。
+    - 每个 requirement 必须可测试，并使用 SHALL 或 MUST 语气。
+    - 每个 requirement 必须至少包含一个场景，场景要覆盖 API 契约、状态契约或用户流程结果。
+    - 建议的 capability 名称为：platform-foundation、identity-and-user、avatar-generation、closet-management、look-rendering、look-library、job-tracking。
+  tasks:
+    - 任务必须按交付阶段分组。
+    - 第一组任务必须是框架搭建，覆盖前端、后端、数据库、环境和契约脚手架。
+    - 框架搭建之后，任务顺序必须是账号与用户 -> 人物 -> 衣柜 -> 穿搭 / Look -> 任务 / 存储 / AI 加固。
+    - 任务必须可执行，并尽量明确目标目录、模块或文件。
